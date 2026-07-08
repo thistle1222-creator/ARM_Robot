@@ -1,18 +1,44 @@
 #include <Arduino.h>
+#include "motor.h"
 
-// put function declarations here:
-int myFunction(int, int);
+void setup()
+{
+    Serial.begin(115200);
 
-void setup() {
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
+    motorBegin();
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
-}
+void loop()
+{
+    Serial.println("Forward");
+    motorForward();
+    delay(2000);
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+    Serial.println("Stop");
+    motorStop();
+    delay(1000);
+
+    Serial.println("Backward");
+    motorBackward();
+    delay(2000);
+
+    Serial.println("Stop");
+    motorStop();
+    delay(1000);
+
+    Serial.println("Left");
+    motorLeft();
+    delay(1500);
+
+    Serial.println("Stop");
+    motorStop();
+    delay(1000);
+
+    Serial.println("Right");
+    motorRight();
+    delay(1500);
+
+    Serial.println("Stop");
+    motorStop();
+    delay(3000);
 }
